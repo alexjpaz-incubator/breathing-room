@@ -1,0 +1,14 @@
+{
+  "name": "breathing-room",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Box breathing with your own music and background video.",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.1"
+  }
+}
