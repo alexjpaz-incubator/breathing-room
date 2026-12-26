@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Breathing Room</title>
+<meta name="description" content="Box breathing with your own music and background video.">
+<meta name="theme-color" content="#0f1416">
+<!-- use-credentials: the sign-in in front of the app turns away a manifest request that comes without its cookie. -->
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="backdrop" aria-hidden="true"></div>
+<div id="dim" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <h1>Breathing Room</h1>
+    <p id="offline" class="badge" hidden>Offline</p>
+    <p id="left" class="small" aria-live="off"></p>
+  </header>
+
+  <section id="stage">
+    <div id="box">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect class="track" x="6" y="6" width="88" height="88" rx="7"/>
+        <rect id="lungs" x="6" y="6" width="88" height="88" rx="7"/>
+        <circle id="dot" r="4.200" cx="6" cy="94"/>
+      </svg>
+      <div id="words">
+        <p id="step" aria-live="polite">Ready</p>
+        <p id="count" aria-hidden="true"></p>
+      </div>
+    </div>
+    <p id="hint" class="small">In, hold, out, hold. 4 seconds each.</p>
+  </section>
+
+  <footer>
+    <button id="settings-open" class="quiet" type="button" aria-haspopup="dialog">Settings</button>
+    <button id="go" class="main" type="button">Start</button>
+  </footer>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <form method="dialog" novalidate>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Settings</h2>
+      <button class="quiet" value="close">Done</button>
+    </div>
+
+    <fieldset>
+      <legend>Breath</legend>
+      <label class="row" for="side">Each side <output id="side-out" for="side"></output></label>
+      <input id="side" type="range" min="2" max="10" step="1">
+      <p class="label">How long</p>
+      <div class="chips" id="minutes" role="radiogroup" aria-label="How long"></div>
+      <label class="check"><input id="chime" type="checkbox"> Chime at each step</label>
+      <label class="check" id="buzz-row"><input id="buzz" type="checkbox"> Buzz at each step</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Music</legend>
+      <div class="chips" id="music" role="radiogroup" aria-label="Music"></div>
+      <div id="music-file" class="pick" hidden>
+        <label class="quiet button" for="music-input">Pick a sound file</label>
+        <input id="music-input" type="file" accept="audio/*" class="hide">
+        <p id="music-name" class="small"></p>
+      </div>
+      <div id="music-link" class="pick" hidden>
+        <label for="music-url" class="label">Link to a sound file</label>
+        <input id="music-url" type="url" inputmode="url" placeholder="https://…/calm.mp3" autocomplete="off">
+      </div>
+      <p id="music-note" class="small note" role="status"></p>
+      <label class="row" for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step="0.05">
+    </fieldset>
+
+    <fieldset>
+      <legend>Background</legend>
+      <div class="chips" id="backdrop-pick" role="radiogroup" aria-label="Background"></div>
+      <div id="backdrop-file" class="pick" hidden>
+        <label class="quiet button" for="backdrop-input">Pick a video or a picture</label>
+        <input id="backdrop-input" type="file" accept="video/*,image/*" class="hide">
+        <p id="backdrop-name" class="small"></p>
+      </div>
+      <div id="backdrop-link" class="pick" hidden>
+        <label for="backdrop-url" class="label">Link to a video, or a YouTube link</label>
+        <input id="backdrop-url" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off">
+      </div>
+      <p id="backdrop-note" class="small note" role="status"></p>
+      <label class="check" id="backdrop-sound-row"><input id="backdrop-sound" type="checkbox"> Play the video's sound</label>
+      <label class="row" for="dim-range">Darken</label>
+      <input id="dim-range" type="range" min="0" max="0.85" step="0.05">
+    </fieldset>
+
+    <p class="small">Your files and settings stay on this phone.</p>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body></html>
